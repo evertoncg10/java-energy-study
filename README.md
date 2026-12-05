@@ -1021,7 +1021,9 @@ com a versão v1.0 deste repositório, com o DOI [10.5281/zenodo.23982640](https
 
 Como toda pesquisa, esta tem limites que precisam ser considerados na leitura dos resultados. A energia medida é a do
 **pacote do processador**, pelo RAPL. Não é a energia da tomada, nem a energia só da JVM, e o RAPL é uma estimativa
-do próprio processador, sem calibração externa. Todas as medidas vieram de uma única máquina, um notebook, com um
+do próprio processador, sem calibração externa. O pacote também não inclui a **memória principal**, onde os
+cabeçalhos compactos atuam, e o tempo de pausa registrado pela JVM não conta o trabalho que o coletor G1 faz em
+paralelo com o programa. Todas as medidas vieram de uma única máquina, um notebook, com um
 único sistema operacional, então os valores absolutos não valem para outros equipamentos. O critério E2 não foi
 atendido (6,1% de diferença entre sessões, para um limite de 5%), o que reforça a recomendação de comparar razões
 dentro do bloco, e não energia absoluta entre dias diferentes. Por fim, usamos três cargas da DaCapo, com uma thread

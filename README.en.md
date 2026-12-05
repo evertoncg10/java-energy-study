@@ -1037,7 +1037,9 @@ with version v1.0 of this repository, under the DOI [10.5281/zenodo.23982640](ht
 
 Like any research, this one has limits that should be kept in mind when reading the results. The energy measured is
 that of the **processor package**, through RAPL. It is not wall-socket energy, nor the energy of the JVM alone, and
-RAPL is the processor's own estimate, without external calibration. All measurements came from a single machine, a
+RAPL is the processor's own estimate, without external calibration. The package also does not include **main memory**, where
+compact headers act, and the pause time logged by the JVM does not count the work the G1 collector does concurrently
+with the program. All measurements came from a single machine, a
 laptop, with a single operating system, so the absolute values do not carry over to other hardware. Criterion E2 was
 not met (a 6.1% difference between sessions, against a 5% limit), which reinforces the recommendation to compare
 within-block ratios rather than absolute energy across different days. Lastly, we used three DaCapo workloads, with
